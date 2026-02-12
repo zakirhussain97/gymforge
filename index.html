@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GymForge — Forge Your Body</title>
+    <meta
+      name="description"
+      content="Generate personalized gym workout routines tailored to your goals, experience, and time. Built for lifters."
+    />
+    <!-- Critical inline styles to prevent FOUC (white flash before CSS loads) -->
+    <style>
+      html { background: #0c0c0e; }
+      body { margin: 0; background: #0c0c0e; color: #fafafa; overflow-x: hidden; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Background layers -->
+    <div class="bg-layer bg-layer__texture"></div>
+    <div class="bg-layer bg-layer__gradient"></div>
+    <div class="bg-layer bg-layer__vignette"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-inner">
+        <a href="#/" class="nav-logo">
+          <span class="nav-logo-icon">🔥</span>
+          <span class="nav-logo-text">Gym<span class="fire">Forge</span></span>
+        </a>
+        <div class="nav-links" id="navLinks">
+          <a href="#/" class="nav-link active" data-route="/">Home</a>
+          <a href="#/about" class="nav-link" data-route="/about">About Us</a>
+          <a href="#/goal" class="nav-link" data-route="/goal">Our Goal</a>
+        </div>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- PAGE: Home (Generator)                 -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="app page page--active" id="app-card" data-route="/">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-badge">🔥 Workout Plan Generator</div>
+        <h1>
+          Forge<br />
+          <span class="fire">Your Body</span>
+        </h1>
+        <p class="hero-sub">
+          Select your goal, experience &amp; time — we'll build the perfect
+          gym routine for you.
+        </p>
+      </div>
+
+      <!-- Form Card -->
+      <div class="form-card">
+        <div class="form-grid">
+          <div class="field">
+            <div class="field-label">
+              <span class="icon">🎯</span> Your Goal
+            </div>
+            <select id="goal">
+              <option value="" disabled selected>What's your mission?</option>
+              <option value="Build Muscle">💪 Build Muscle</option>
+              <option value="Lose Fat">🔥 Lose Fat</option>
+              <option value="Improve Endurance">🏃 Improve Endurance</option>
+              <option value="Stay Active">✨ Stay Active</option>
+              <option value="Increase Flexibility">🧘 Increase Flexibility</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-label">
+              <span class="icon">📊</span> Experience
+            </div>
+            <select id="experience">
+              <option value="" disabled selected>Your level?</option>
+              <option value="Beginner">🟢 Beginner</option>
+              <option value="Intermediate">🟡 Intermediate</option>
+              <option value="Advanced">🔴 Advanced</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-label">
+              <span class="icon">⏱️</span> Duration
+            </div>
+            <select id="time">
+              <option value="" disabled selected>How long?</option>
+              <option value="15 minutes">15 min — Quick Burn</option>
+              <option value="20 minutes">20 min — Express</option>
+              <option value="30 minutes">30 min — Standard</option>
+              <option value="45 minutes">45 min — Full Session</option>
+              <option value="60 minutes">60 min — Beast Mode</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-label">
+              <span class="icon">🏋️</span> Workout Split
+            </div>
+            <select id="type">
+              <option value="" disabled selected>Pick your split</option>
+              <option value="Push">Push — Chest / Shoulders / Triceps</option>
+              <option value="Pull">Pull — Back / Biceps</option>
+              <option value="Legs">Legs — Quads / Hams / Glutes</option>
+              <option value="Upper Body">Upper Body</option>
+              <option value="Full Body">Full Body</option>
+              <option value="Arms & Shoulders">Arms &amp; Shoulders</option>
+              <option value="Core & Abs">Core &amp; Abs</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <!-- CTA -->
+        <button class="btn-generate" id="generateBtn">
+          <span class="btn-content">🔥 Generate My Plan</span>
+        </button>
+      </div>
+
+      <!-- Output -->
+      <div id="output" class="output" style="display: none"></div>
+
+      <!-- Footer -->
+      <div class="footer">
+        Built for lifters, by <span class="fire-text">GymForge</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- PAGE: About Us                         -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="app page page--hidden" data-route="/about">
+      <div class="hero">
+        <div class="hero-badge">💪 Who We Are</div>
+        <h1>
+          Built by Lifters,<br />
+          <span class="fire">For Lifters</span>
+        </h1>
+        <p class="hero-sub">
+          GymForge was born in the gym — not a boardroom. We're a team of
+          athletes, coaches, and developers who got tired of generic workout
+          apps.
+        </p>
+      </div>
+
+      <div class="content-section">
+        <h2 class="section-heading">Our <span class="fire">Story</span></h2>
+        <p class="section-description">
+          We started GymForge because we saw a gap: thousands of fitness apps,
+          but none that truly understood the iron game. Cookie-cutter programs,
+          random exercise generators, and generic "workout of the day" lists
+          aren't real programming.
+        </p>
+        <p class="section-description">
+          Our AI-powered engine draws from proven training methodologies —
+          progressive overload, periodization, and sport-specific programming —
+          to create workouts that actually deliver results. No fluff. No
+          gimmicks. Just gains.
+        </p>
+      </div>
+
+      <div class="content-section" style="border-top: none; margin-top: 0; padding-top: 0;">
+        <h2 class="section-heading">What Makes Us <span class="fire">Different</span></h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3 class="feature-title">AI-Powered</h3>
+            <p class="feature-desc">
+              Smart algorithms that adapt routines to your goals, experience
+              level, and available time. Every plan is custom-built.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧬</div>
+            <h3 class="feature-title">Science-Backed</h3>
+            <p class="feature-desc">
+              Every rep scheme, rest period, and exercise selection is grounded
+              in exercise science research and proven methodologies.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔥</div>
+            <h3 class="feature-title">Community-Driven</h3>
+            <p class="feature-desc">
+              Built with feedback from hundreds of athletes — from beginners
+              to competitive bodybuilders who push iron daily.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-section" style="border-top: none; margin-top: 0; padding-top: 0;">
+        <h2 class="section-heading">The <span class="fire">Team</span></h2>
+        <div class="feature-grid">
+          <div class="feature-card" style="text-align: center;">
+            <div class="feature-icon">🏋️</div>
+            <h3 class="feature-title">Athletes</h3>
+            <p class="feature-desc">
+              Competitive lifters and coaches who understand programming from
+              the platform, not just the textbook.
+            </p>
+          </div>
+          <div class="feature-card" style="text-align: center;">
+            <div class="feature-icon">💻</div>
+            <h3 class="feature-title">Engineers</h3>
+            <p class="feature-desc">
+              Developers who live in the gym and code with the same intensity
+              they bring to every set.
+            </p>
+          </div>
+          <div class="feature-card" style="text-align: center;">
+            <div class="feature-icon">🎨</div>
+            <h3 class="feature-title">Designers</h3>
+            <p class="feature-desc">
+              Creatives who believe fitness tools should look as powerful as
+              the results they deliver.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        Built for lifters, by <span class="fire-text">GymForge</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- PAGE: Our Goal                         -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="app page page--hidden" data-route="/goal">
+      <div class="hero">
+        <div class="hero-badge">🎯 Our Mission</div>
+        <h1>
+          Making Fitness<br />
+          <span class="fire">Accessible to All</span>
+        </h1>
+        <p class="hero-sub">
+          We believe everyone deserves a workout plan that's tailored to their
+          body, their goals, and their life.
+        </p>
+      </div>
+
+      <div class="content-section">
+        <h2 class="section-heading">Why We <span class="fire">Exist</span></h2>
+        <p class="section-description">
+          Not everyone can afford a personal trainer — but everyone deserves
+          training that's personal. The fitness industry has made quality
+          programming a luxury. We're here to change that.
+        </p>
+        <p class="section-description">
+          GymForge puts world-class workout design in everyone's hands, powered
+          by the same principles that elite coaches use with their athletes.
+          Completely free. Completely instant.
+        </p>
+      </div>
+
+      <div class="content-section" style="border-top: none; margin-top: 0; padding-top: 0;">
+        <h2 class="section-heading">Our <span class="fire">Pillars</span></h2>
+        <div class="goal-grid">
+          <div class="goal-card">
+            <div class="goal-number">01</div>
+            <h3 class="goal-card-title">Democratize Fitness</h3>
+            <p class="goal-card-desc">
+              World-class programming shouldn't be locked behind expensive
+              coaching. We make it free, instant, and accessible to everyone
+              with an internet connection.
+            </p>
+          </div>
+          <div class="goal-card">
+            <div class="goal-number">02</div>
+            <h3 class="goal-card-title">Personalization First</h3>
+            <p class="goal-card-desc">
+              No two bodies are the same. Every plan is custom-built for your
+              specific goals, experience level, and the time you have to train.
+            </p>
+          </div>
+          <div class="goal-card">
+            <div class="goal-number">03</div>
+            <h3 class="goal-card-title">Evidence-Based Training</h3>
+            <p class="goal-card-desc">
+              We cut through the noise of fitness myths and influencer fads.
+              Our programming follows peer-reviewed research and proven
+              methodologies.
+            </p>
+          </div>
+          <div class="goal-card">
+            <div class="goal-number">04</div>
+            <h3 class="goal-card-title">Build Consistency</h3>
+            <p class="goal-card-desc">
+              The best workout is the one you actually do. We design routines
+              that fit your schedule and keep you coming back to the gym, week
+              after week.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-section" style="border-top: none; margin-top: 0; padding-top: 0;">
+        <h2 class="section-heading">The <span class="fire">Vision</span></h2>
+        <div class="feature-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3 class="feature-title">Global Reach</h3>
+            <p class="feature-desc">
+              Fitness has no borders. Our vision is to serve athletes in every
+              country, at every level, in every language.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3 class="feature-title">Always Evolving</h3>
+            <p class="feature-desc">
+              We're constantly updating our algorithm with new research, user
+              feedback, and training innovations to keep you ahead.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        Built for lifters, by <span class="fire-text">GymForge</span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
